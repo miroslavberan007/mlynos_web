@@ -1,765 +1,589 @@
 <!DOCTYPE html>
-<html lang="cs" class="scroll-smooth">
+<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MLÝN z.s. – Prostřední Lipka</title>
-    <!-- Načtení písma Inter z Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        mlyn: {
-                            light: '#5a87a8',
-                            DEFAULT: '#4a7696',
-                            dark: '#3f6785',
-                            darker: '#33556e',
-                            bg: '#f8f9fa'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Vlastní styly pro věrné detaily z vizuálního návrhu */
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #2b3036;
-            background-color: #ffffff;
-        }
-        /* Tmavý přechod zleva v Hero banneru pro perfektní čitelnost textu */
-        .hero-gradient {
-            background: linear-gradient(90deg, rgba(16, 22, 18, 0.72) 0%, rgba(20, 28, 22, 0.42) 48%, rgba(0, 0, 0, 0.08) 100%);
-        }
-        @media (max-width: 768px) {
-            .hero-gradient {
-                background: linear-gradient(180deg, rgba(16, 22, 18, 0.45) 0%, rgba(16, 22, 18, 0.78) 100%);
-            }
-        }
-        /* Jemný efekt karty při najetí */
-        .project-card {
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-3px);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MLÝN z.s. – Prostřední Lipka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #46789c;
+      --primary-blue-hover: #376281;
+      --footer-bg: #48789a;
+      --text-dark: #222222;
+      --text-muted: #555555;
+      --bg-light: #f4f5f7;
+      --border-light: #e2e5e9;
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* HEADER */
+    .site-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      background-color: var(--primary-blue); color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; letter-spacing: -0.3px;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-title { font-size: 16px; font-weight: 800; color: #1a1a1a; }
+    .brand-subtitle { font-size: 11px; color: #666666; font-weight: 400; }
+
+    .main-nav { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-links a {
+      font-size: 13.5px; font-weight: 600; color: #333333;
+      transition: color 0.15s ease; padding: 4px 0;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary-blue); }
+
+    .fb-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: #555555;
+      padding-left: 14px; border-left: 1px solid var(--border-light);
+      transition: color 0.15s ease;
+    }
+    .fb-link:hover { color: var(--primary-blue); }
+    .fb-icon {
+      width: 17px; height: 17px; background: #6c757d; color: #fff;
+      border-radius: 50%; display: inline-flex; align-items: center;
+      justify-content: center; font-size: 11px; font-weight: 800;
+    }
+    .fb-link:hover .fb-icon { background: var(--primary-blue); }
+
+    .menu-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      padding: 6px; color: #333;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; width: 100%; min-height: 360px;
+      background-color: #2c3e50; display: flex; align-items: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%; z-index: 1;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(15, 22, 28, 0.78) 0%, rgba(15, 22, 28, 0.45) 55%, rgba(15, 22, 28, 0.15) 100%);
+      z-index: 2;
+    }
+    .hero-inner {
+      position: relative; z-index: 3; max-width: var(--max-width);
+      width: 100%; margin: 0 auto; padding: 56px 20px; color: #ffffff;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 40px); font-weight: 800;
+      letter-spacing: -0.5px; margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .hero p {
+      font-size: clamp(15px, 1.8vw, 18px); font-weight: 400;
+      color: rgba(255, 255, 255, 0.94); max-width: 600px;
+      margin-bottom: 24px; text-shadow: 0 1px 6px rgba(0,0,0,0.35);
+    }
+    .btn-primary {
+      display: inline-block; background-color: var(--primary-blue); color: #ffffff;
+      font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.25); transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background-color: var(--primary-blue-hover); }
+
+    /* MAIN CONTENT */
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 48px 20px 64px; }
+    .about-grid {
+      display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 40px;
+      align-items: start; margin-bottom: 48px;
+    }
+    .about-text p { font-size: 14px; color: #2b2b2b; margin-bottom: 16px; line-height: 1.65; }
+    .about-text p:first-child strong { font-weight: 700; color: #111111; }
+    .about-photo-card { margin: 0; }
+    .about-photo-wrap {
+      border-radius: 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      background: #e9ecef; aspect-ratio: 16 / 10;
+    }
+    .about-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-caption { font-size: 11.5px; color: #666666; margin-top: 8px; }
+
+    /* CARDS */
+    .cards-section { margin-top: 12px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .event-card {
+      background: #ffffff; border-radius: 8px; overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .event-card:hover { transform: translateY(-3px); }
+    .event-thumb {
+      width: 100%; aspect-ratio: 16 / 10.5; border-radius: 8px;
+      overflow: hidden; background: #eef1f4; border: 1px solid #e6e9ed;
+      margin-bottom: 12px; position: relative;
+    }
+    .event-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .event-title { font-size: 13.5px; font-weight: 700; color: #1e1e1e; line-height: 1.4; }
+    .event-card:hover .event-title { color: var(--primary-blue); }
+
+    /* EXTRA SECTIONS */
+    .info-strips {
+      margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border-light);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    }
+    .info-box {
+      background: var(--bg-light); border-radius: 8px; padding: 24px;
+      border: 1px solid var(--border-light);
+    }
+    .info-box h2 {
+      font-size: 17px; font-weight: 700; color: var(--primary-blue);
+      margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+    }
+    .info-box p { font-size: 13.5px; color: #333333; margin-bottom: 12px; }
+    .crest-toggle-row {
+      display: flex; align-items: center; gap: 16px; margin-top: 14px;
+      padding-top: 14px; border-top: 1px solid #dde2e7;
+    }
+    .crest-preview {
+      width: 64px; height: 74px; flex-shrink: 0; background: #fff;
+      border-radius: 6px; padding: 4px; border: 1px solid #d5dbe2;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .crest-controls { display: flex; flex-direction: column; gap: 6px; }
+    .crest-controls span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .crest-btns { display: flex; gap: 8px; }
+    .btn-small {
+      font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 4px;
+      border: 1px solid #c5ced8; background: #ffffff; color: #333; cursor: pointer;
+    }
+    .btn-small.active {
+      background: var(--primary-blue); color: #ffffff; border-color: var(--primary-blue);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      position: relative; background-color: var(--footer-bg); color: #ffffff;
+      padding: 48px 20px 44px; overflow: hidden;
+    }
+    .footer-waves {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; opacity: 0.14; z-index: 1;
+    }
+    .footer-inner {
+      position: relative; z-index: 2; max-width: var(--max-width);
+      margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 36px;
+    }
+    .footer-col h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: #ffffff; }
+    .footer-col p, .footer-col li { font-size: 12.5px; line-height: 1.75; color: rgba(255, 255, 255, 0.92); }
+    .footer-col ul { list-style: none; padding-left: 0; }
+    .footer-col ul li { position: relative; padding-left: 14px; }
+    .footer-col ul li::before { content: "•"; position: absolute; left: 0; color: rgba(255, 255, 255, 0.8); }
+    .footer-col a:hover { text-decoration: underline; }
+    .grant-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+    .grant-badge {
+      background: #ffffff; color: #1d3b53; border-radius: 4px; padding: 5px 9px;
+      font-size: 10px; font-weight: 800; display: inline-flex; align-items: center;
+      gap: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .grant-badge-round {
+      background: #ffffff; color: #2b4c65; width: 32px; height: 32px;
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 800; box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 30, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff; border-radius: 10px; max-width: 560px; width: 100%;
+      overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      padding: 18px 22px; background: var(--primary-blue); color: #ffffff;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-header h3 { font-size: 16px; font-weight: 700; }
+    .modal-close {
+      background: none; border: none; color: #ffffff; font-size: 22px;
+      cursor: pointer; line-height: 1;
+    }
+    .modal-body { padding: 22px; font-size: 14px; color: #333333; }
+    .modal-body img {
+      width: 100%; max-height: 240px; object-fit: cover; border-radius: 6px; margin-bottom: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .info-strips, .footer-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .menu-toggle { display: block; }
+      .main-nav {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: #ffffff; border-bottom: 1px solid var(--border-light);
+        flex-direction: column; align-items: flex-start; padding: 16px 20px;
+        gap: 14px; box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+      }
+      .main-nav.open { display: flex; }
+      .nav-links { flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
+      .fb-link { border-left: none; padding-left: 0; padding-top: 8px; border-top: 1px solid var(--border-light); width: 100%; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="antialiased flex flex-col min-h-screen bg-white">
+<body>
 
-    <!-- 1. HLAVIČKA (HEADER) -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                
-                <!-- Levá část: Kulaté modro-šedé logo s textem „mlýn“, název a přepínač znaku obce -->
-                <div class="flex items-center space-x-3.5">
-                    <a href="#uvod" class="flex items-center space-x-3.5 group focus:outline-none">
-                        <!-- Kulaté logo mlýn -->
-                        <div class="w-11 h-11 rounded-full bg-mlyn flex items-center justify-center shadow-sm group-hover:bg-mlyn-dark transition-colors relative overflow-hidden">
-                            <!-- Jemný dekorační kruh uvnitř -->
-                            <div class="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center">
-                                <span class="text-white font-semibold text-xs tracking-tight lowercase">mlýn</span>
-                            </div>
-                        </div>
-                        <div class="flex flex-col">
-                            <span class="text-lg font-bold text-gray-900 leading-tight tracking-tight">MLÝN z.s.</span>
-                            <span class="text-xs text-gray-500 font-normal">Prostřední Lipka</span>
-                        </div>
-                    </a>
-
-                    <!-- Tlačítko pro zobrazení znaku obce Prostřední Lipka -->
-                    <button onclick="openCoatOfArmsModal()" title="Zobrazit znak obce Prostřední Lipka" class="ml-1 p-1.5 rounded-full hover:bg-gray-100 transition-colors border border-transparent hover:border-gray-200 focus:outline-none" aria-label="Znak obce Prostřední Lipka">
-                        <svg class="w-6 h-6" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8,6 H92 V56 C92,85 50,106 50,106 C50,106 8,85 8,56 Z" fill="#ffffff" stroke="#1f2937" stroke-width="4"/>
-                            <path d="M13,77 H87 C80,91 50,103 50,103 C50,103 20,91 13,77 Z" fill="#0066b3"/>
-                            <path d="M22,90 Q36,82 50,88 T78,90 L73,96 Q58,90 50,94 T27,96 Z" fill="#ffffff"/>
-                            <path d="M50,74 C50,74 36,63 36,54 C36,47 44,45 50,52 C56,45 64,47 64,54 C64,63 50,74 50,74 Z" fill="#e11d48"/>
-                            <line x1="50" y1="52" x2="50" y2="26" stroke="#15803d" stroke-width="3"/>
-                            <circle cx="50" cy="21" r="9" fill="#e11d48"/>
-                            <circle cx="50" cy="21" r="3.5" fill="#facc15"/>
-                            <circle cx="26" cy="41" r="6" fill="#0066b3"/>
-                            <circle cx="74" cy="41" r="6" fill="#0066b3"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <!-- Navigační menu (Desktop) -->
-                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                    <a href="#uvod" data-nav="uvod" class="nav-link text-mlyn font-semibold transition-colors">Úvod</a>
-                    <a href="#o-nas" data-nav="o-nas" class="nav-link text-gray-600 hover:text-mlyn transition-colors">O nás</a>
-                    <a href="#projekty" data-nav="projekty" class="nav-link text-gray-600 hover:text-mlyn transition-colors">Projekty &amp; Akce</a>
-                    <a href="#pujcovna" data-nav="pujcovna" class="nav-link text-gray-600 hover:text-mlyn transition-colors">Půjčovna</a>
-                    <a href="#tajemstvi" data-nav="tajemstvi" class="nav-link text-gray-600 hover:text-mlyn transition-colors">Tajemství minulosti</a>
-                    <a href="#kontakt" data-nav="kontakt" class="nav-link text-gray-600 hover:text-mlyn transition-colors">Kontakt</a>
-                    <a href="https://www.facebook.com/mlynos.cz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-gray-600 hover:text-mlyn transition-colors pl-1">
-                        <span class="w-4 h-4 rounded-full bg-gray-600 text-white flex items-center justify-center text-[10px] font-bold">f</span>
-                        <span>Facebook</span>
-                    </a>
-                </nav>
-
-                <!-- Mobilní hamburger tlačítko -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-lg text-gray-700 hover:text-mlyn hover:bg-gray-100 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
-                        <span class="sr-only">Otevřít hlavní menu</span>
-                        <svg id="icon-hamburger" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                        <svg id="icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+  <!-- HLAVIČKA -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#uvod" class="brand">
+        <div class="brand-logo">mlýn</div>
+        <div class="brand-text">
+          <span class="brand-title">MLÝN z.s.</span>
+          <span class="brand-subtitle">Prostřední Lipka</span>
         </div>
+      </a>
 
-        <!-- Mobilní rozbalovací menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-5 shadow-lg">
-            <div class="flex flex-col space-y-2 text-base font-medium">
-                <a href="#uvod" class="mobile-nav-link px-3 py-2.5 rounded-lg bg-mlyn/10 text-mlyn font-semibold">Úvod</a>
-                <a href="#o-nas" class="mobile-nav-link px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50">O nás</a>
-                <a href="#projekty" class="mobile-nav-link px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50">Projekty &amp; Akce</a>
-                <a href="#pujcovna" class="mobile-nav-link px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50">Půjčovna</a>
-                <a href="#tajemstvi" class="mobile-nav-link px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50">Tajemství minulosti</a>
-                <a href="#kontakt" class="mobile-nav-link px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50">Kontakt</a>
-                <a href="https://www.facebook.com/mlynos.cz" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center space-x-2">
-                    <span class="w-5 h-5 rounded-full bg-mlyn text-white flex items-center justify-center text-xs font-bold">f</span>
-                    <span>Facebook (@mlynos.cz)</span>
-                </a>
-            </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Otevřít menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-links">
+          <li><a href="#uvod" class="active">Úvod</a></li>
+          <li><a href="#o-nas">O nás</a></li>
+          <li><a href="#projekty">Projekty &amp; Akce</a></li>
+          <li><a href="#pujcovna">Půjčovna</a></li>
+          <li><a href="#tajemstvi">Tajemství minulosti</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fb-link">
+          <span class="fb-icon">f</span>
+          <span>Facebook</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero" id="uvod">
+    <img id="heroImage" class="hero-bg" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80" alt="Členové spolku Mlýn z.s. v Prostřední Lipce">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <h1 id="heroTitle">Spolek Mlýn z.s.</h1>
+      <p id="heroSubtitle">Kultura, setkávání a život v Prostřední Lipce od roku 2011</p>
+      <a href="#o-nas" class="btn-primary">O nás &amp; Naše akce</a>
+    </div>
+  </section>
+
+  <!-- HLAVNÍ OBSAH -->
+  <main class="container">
+    <!-- O NÁS -->
+    <section class="about-grid" id="o-nas">
+      <div class="about-text">
+        <p><strong id="aboutP1">O nás – Občanské sdružení mlýn je nezisková organizace založená v roce 2011 v Prostřední Lipce.</strong></p>
+        <p id="aboutP2">Cílem sdružení je realizace a podpora aktivit dětí, mládeže, ale i dospělých, které zvyšují jejich kompetence, čímž pomáhají sobě i místní komunitě.</p>
+        <p id="aboutP3">Sídlem organizace je budova bývalého mlýna. Název také charakterizuje proces, kdy z hrubého zrna vzniká aktivitou produkt vyšší kvality, použitelný poté individuálně dle libosti.</p>
+      </div>
+
+      <figure class="about-photo-card">
+        <div class="about-photo-wrap">
+          <img id="aboutImage" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Pohled na obec Prostřední Lipka">
         </div>
-    </header>
-
-    <!-- 2. HLAVNÍ BANNER (HERO SEKCE) -->
-    <section id="uvod" class="relative w-full overflow-hidden bg-emerald-950">
-        <!-- Širokoúhlá skupinová fotografie v přírodě na zelené louce -->
-        <div class="relative w-full h-[360px] sm:h-[420px] md:h-[450px]">
-            <img 
-                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85" 
-                onerror="this.onerror=null; this.src='https://placehold.co/1600x500/2d4a31/ffffff?text=Spolek+Mlyn+z.s.+Prostredni+Lipka';"
-                alt="Členové a přátelé spolku Mlýn z.s. v Prostřední Lipce" 
-                class="w-full h-full object-cover object-center"
-            >
-            <!-- Tmavý přechod pro čitelnost textu -->
-            <div class="absolute inset-0 hero-gradient"></div>
-
-            <!-- Obsah v zarovnání hlavního kontejneru -->
-            <div class="absolute inset-0 flex items-center">
-                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                    <div class="max-w-xl text-white">
-                        <h1 class="text-3xl sm:text-4xl md:text-[42px] font-bold tracking-tight leading-tight drop-shadow-sm">
-                            Spolek Mlýn z.s.
-                        </h1>
-                        <p class="mt-2.5 text-base sm:text-lg md:text-[19px] text-white/95 font-normal leading-snug drop-shadow-sm">
-                            Kultura, setkávání a život v Prostřední Lipce od roku 2011
-                        </p>
-                        <div class="mt-6">
-                            <a href="#o-nas" class="inline-block bg-mlyn hover:bg-mlyn-dark text-white font-medium text-sm px-5 py-2.5 rounded-md shadow-md transition-all duration-200 border border-white/15">
-                                O nás &amp; Naše akce
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <figcaption id="aboutCaption" class="about-caption">Prostřední Lipka</figcaption>
+      </figure>
     </section>
 
-    <!-- HLAVNÍ OBSAH STRÁNKY -->
-    <main class="flex-grow">
+    <!-- KARTY AKCÍ -->
+    <section class="cards-section" id="projekty">
+      <div class="cards-grid" id="eventsGrid"></div>
+    </section>
 
-        <!-- 3. SEKCE O NÁS (dvousloupcové rozložení podle předlohy) -->
-        <section id="o-nas" class="py-12 sm:py-16 bg-white">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
-                    
-                    <!-- Levý sloupec (7/12): Text přesně dle archivní předlohy -->
-                    <div class="md:col-span-7 space-y-4 text-[15px] leading-relaxed text-gray-800">
-                        <p>
-                            <strong class="font-semibold text-gray-950">O nás –</strong> Občanské sdružení mlýn je nezisková organizace založená v roce 2011 v Prostřední Lipce.
-                        </p>
-                        <p>
-                            Cílem sdružení je realizace a podpora aktivit dětí, mládeže, ale i dospělých, které zvyšují jejich kompetence, čímž pomáhají sobě i místní komunitě.
-                        </p>
-                        <p>
-                            Sídlem organizace je budova bývalého mlýna. Název také charakterizuje proces, kdy z hrubého zrna vzniká aktivitou produkt vyšší kvality, použitelný poté individuálně dle libosti.
-                        </p>
-                    </div>
+    <!-- DOPLŇUJÍCÍ SEKCE Z MENU (Půjčovna & Tajemství minulosti) -->
+    <section class="info-strips">
+      <div class="info-box" id="pujcovna">
+        <h2>Půjčovna vybavení spolku</h2>
+        <p id="rentalText">Spolek disponuje vlastním mobilním zázemím a technikou pořízenou v rámci projektů pro pořádání kulturních, sportovních a komunitních akcí v Prostřední Lipce a okolí.</p>
+        <p>Pro ověření dostupnosti a zapůjčení nás kontaktujte telefonicky nebo e-mailem v patičce stránky.</p>
+      </div>
 
-                    <!-- Pravý sloupec (5/12): Historická černobílá fotografie Prostřední Lipky -->
-                    <div class="md:col-span-5">
-                        <figure class="w-full">
-                            <div class="overflow-hidden rounded-lg shadow-sm border border-gray-200 bg-gray-100 aspect-[16/10]">
-                                <img 
-                                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" 
-                                    onerror="this.onerror=null; this.src='https://placehold.co/800x500/666666/ffffff?text=Prostredni+Lipka';"
-                                    alt="Historický pohled na obec Prostřední Lipka" 
-                                    class="w-full h-full object-cover grayscale contrast-125 brightness-95"
-                                >
-                            </div>
-                            <figcaption class="mt-2 text-xs text-gray-500 font-normal">
-                                Prostřední Lipka
-                            </figcaption>
-                        </figure>
-                    </div>
+      <div class="info-box" id="tajemstvi">
+        <h2>Tajemství minulosti &amp; Znak obce</h2>
+        <p id="trailText">Naučná stezka <strong>Tajemství minulosti</strong> (realizovaná v roce 2012) provází návštěvníky historií Prostřední Lipky. Součástí trasy jsou informační tabule a interaktivní pracovní list pro školy i rodiny s dětmi.</p>
 
-                </div>
+        <div class="crest-toggle-row">
+          <div class="crest-preview" id="crestContainer" title="Znak Prostřední Lipky"></div>
+          <div class="crest-controls">
+            <span>Varianta obecního znaku Prostřední Lipky:</span>
+            <div class="crest-btns">
+              <button type="button" class="btn-small active" id="btnShield">Štítový znak</button>
+              <button type="button" class="btn-small" id="btnOval">Oválný znak</button>
             </div>
-        </section>
-
-        <!-- 4. SEKCE AKCE A PROJEKTY (mřížka 4 karet vedle sebe, na mobilu pod sebou) -->
-        <section id="projekty" class="pt-2 pb-16 bg-white">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    
-                    <!-- Karta 1: Workshop VJingu večírek 21.1.2012 -->
-                    <article onclick="openEventModal(0)" class="project-card cursor-pointer group flex flex-col">
-                        <div class="w-full aspect-[16/10] rounded-lg overflow-hidden border border-gray-200 bg-[#f6f6f6] shadow-sm relative flex flex-col justify-between p-3">
-                            <!-- Grafický plakát věrně podle náhledu -->
-                            <div class="flex justify-between items-start z-10">
-                                <div class="leading-none">
-                                    <span class="block text-[15px] font-light tracking-wider text-slate-500">WORKSHOP</span>
-                                    <span class="block text-[17px] font-semibold text-slate-400 mt-0.5">VJingu</span>
-                                </div>
-                                <div class="text-right leading-tight">
-                                    <span class="block text-[8px] font-bold text-slate-500">21.1. 2012</span>
-                                    <span class="block text-[7px] text-rose-500 font-medium">neděle od 10:00</span>
-                                    <span class="block text-[11px] font-semibold text-slate-500 mt-0.5">V223.2012</span>
-                                </div>
-                            </div>
-                            <!-- Abstraktní červeno-modrá grafika plakátu -->
-                            <svg class="absolute inset-0 w-full h-full opacity-85 pointer-events-none" viewBox="0 0 200 125">
-                                <path d="M45,125 C55,95 85,85 95,65 C105,82 135,88 155,125 Z" fill="#c83e37" opacity="0.85"/>
-                                <path d="M75,125 C85,100 110,95 120,75 C128,95 148,105 165,125 Z" fill="#991b1b" opacity="0.7"/>
-                                <path d="M20,90 Q60,55 105,85 T185,60" fill="none" stroke="#93c5fd" stroke-width="3"/>
-                            </svg>
-                            <div class="z-10 flex justify-end">
-                                <span class="text-[10px] bg-white/90 text-mlyn font-medium px-2 py-0.5 rounded shadow-xs opacity-0 group-hover:opacity-100 transition-opacity">Detail akce →</span>
-                            </div>
-                        </div>
-                        <h3 class="mt-3 text-[13.5px] font-semibold text-gray-900 leading-snug group-hover:text-mlyn transition-colors">
-                            Workshop VJingu večírek 21.1.2012
-                        </h3>
-                    </article>
-
-                    <!-- Karta 2: Dernisáž Obrázků z výstavky / Knihomol 2 -->
-                    <article onclick="openEventModal(1)" class="project-card cursor-pointer group flex flex-col">
-                        <div class="w-full aspect-[16/10] rounded-lg overflow-hidden border border-gray-200 bg-amber-900 shadow-sm relative">
-                            <img 
-                                src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" 
-                                onerror="this.onerror=null; this.src='https://placehold.co/600x380/b46528/ffffff?text=Vystava+a+Knihomol+2';"
-                                alt="Dernisáž Obrázků z výstavky / Knihomol 2" 
-                                class="w-full h-full object-cover sepia-[.25] saturate-150 brightness-95 group-hover:scale-105 transition-transform duration-300"
-                            >
-                            <!-- Teplý nádech dřevěného interiéru a prosvětlených rámů -->
-                            <div class="absolute inset-0 bg-gradient-to-tr from-amber-900/40 via-transparent to-amber-500/20"></div>
-                            <span class="absolute bottom-2 right-2 text-[10px] bg-white/90 text-mlyn font-medium px-2 py-0.5 rounded shadow-xs opacity-0 group-hover:opacity-100 transition-opacity">Detail akce →</span>
-                        </div>
-                        <h3 class="mt-3 text-[13.5px] font-semibold text-gray-900 leading-snug group-hover:text-mlyn transition-colors">
-                            Dernisáž Obrázků z výstavky / Knihomol 2
-                        </h3>
-                    </article>
-
-                    <!-- Karta 3: Tajemství minulosti – Naučná stezka a pracovní list -->
-                    <article onclick="openEventModal(2)" class="project-card cursor-pointer group flex flex-col">
-                        <div class="w-full aspect-[16/10] rounded-lg overflow-hidden border border-gray-200 bg-[#f4f3ef] shadow-sm relative p-2.5 flex gap-2">
-                            <!-- Levá část pracovního listu s mapou -->
-                            <div class="w-1/2 h-full bg-white rounded border border-gray-200 p-1.5 flex flex-col justify-between relative overflow-hidden">
-                                <div class="bg-stone-700 text-white text-[5px] p-1 rounded-xs leading-tight">
-                                    NAUČNÁ STEZKA PROSTŘEDNÍ LIPKA
-                                </div>
-                                <!-- Schematická trasa stezky -->
-                                <svg class="w-full h-14" viewBox="0 0 100 60">
-                                    <path d="M12,48 Q35,15 55,32 T88,14" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="2,2"/>
-                                    <circle cx="15" cy="45" r="3" fill="#4a7696"/>
-                                    <circle cx="48" cy="28" r="3" fill="#4a7696"/>
-                                    <circle cx="84" cy="16" r="3" fill="#4a7696"/>
-                                </svg>
-                                <div class="bg-stone-600 text-white text-[5px] p-1 rounded-xs leading-tight">
-                                    Pracovní list pro děti a mládež
-                                </div>
-                            </div>
-                            <!-- Pravá část pracovního listu se stanovišti 1-4 -->
-                            <div class="w-1/2 h-full bg-white rounded border border-gray-200 p-1.5 flex flex-col justify-between">
-                                <div class="bg-stone-700 text-white text-[5px] p-1 rounded-xs">1. Zastavení u mlýna</div>
-                                <div class="bg-stone-500 text-white text-[5px] p-1 rounded-xs">2. Historie obce</div>
-                                <div class="bg-stone-600 text-white text-[5px] p-1 rounded-xs">3. Příroda Králicka</div>
-                                <div class="bg-stone-500 text-white text-[5px] p-1 rounded-xs">4. Cíl stezky</div>
-                            </div>
-                            <span class="absolute bottom-2 right-2 text-[10px] bg-white/95 text-mlyn font-medium px-2 py-0.5 rounded shadow-xs opacity-0 group-hover:opacity-100 transition-opacity border border-gray-200">Detail akce →</span>
-                        </div>
-                        <h3 class="mt-3 text-[13.5px] font-semibold text-gray-900 leading-snug group-hover:text-mlyn transition-colors">
-                            Tajemství minulosti – Naučná stezka a pracovní list
-                        </h3>
-                    </article>
-
-                    <!-- Karta 4: Místo pro setkávání a kulturu v přírodě -->
-                    <article onclick="openEventModal(3)" class="project-card cursor-pointer group flex flex-col">
-                        <div class="w-full aspect-[16/10] rounded-lg overflow-hidden border border-gray-200 bg-slate-900 shadow-sm relative">
-                            <img 
-                                src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=80" 
-                                onerror="this.onerror=null; this.src='https://placehold.co/600x380/1e293b/ffffff?text=Setkavani+v+prirode';"
-                                alt="Místo pro setkávání a kulturu v přírodě" 
-                                class="w-full h-full object-cover brightness-75 contrast-125 group-hover:scale-105 transition-transform duration-300"
-                            >
-                            <!-- Teplá záře pouliční lampy pod stromem -->
-                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_55%_42%,rgba(253,224,71,0.45)_0%,rgba(15,23,42,0.65)_65%)]"></div>
-                            <span class="absolute bottom-2 right-2 text-[10px] bg-white/90 text-mlyn font-medium px-2 py-0.5 rounded shadow-xs opacity-0 group-hover:opacity-100 transition-opacity">Detail akce →</span>
-                        </div>
-                        <h3 class="mt-3 text-[13.5px] font-semibold text-gray-900 leading-snug group-hover:text-mlyn transition-colors">
-                            Místo pro setkávání a kulturu v přírodě
-                        </h3>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. DOPLŇKOVÉ SEKCE PRO FUNKČNÍ NAVIGACI (Půjčovna a Tajemství minulosti se znakem obce) -->
-        <section id="pujcovna" class="py-12 bg-gray-50/80 border-t border-gray-100">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                    
-                    <!-- Půjčovna vybavení -->
-                    <div class="md:col-span-6 bg-white p-6 rounded-xl border border-gray-200/80 shadow-xs">
-                        <div class="flex items-center space-x-2.5 mb-3">
-                            <span class="w-2.5 h-2.5 rounded-full bg-mlyn"></span>
-                            <h2 class="text-lg font-bold text-gray-900">Půjčovna techniky a mobiliáře</h2>
-                        </div>
-                        <p class="text-sm text-gray-700 leading-relaxed mb-4">
-                            Díky projektu <em>„Vlastní mobilní prostor a technika pro pořádání akcí v Prostřední Lipce“</em> disponuje spolek vybavením pro kulturní, komunitní a sportovní akce v obci i okolí:
-                        </p>
-                        <ul class="space-y-2 text-sm text-gray-700">
-                            <li class="flex items-start space-x-2">
-                                <span class="text-mlyn font-bold">•</span>
-                                <span>Mobilní párty stany a pivní sety (stoly a lavice) pro venkovní setkávání</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-mlyn font-bold">•</span>
-                                <span>Ozvučovací technika, mikrofony a základní osvětlení</span>
-                            </li>
-                            <li class="flex items-start space-x-2">
-                                <span class="text-mlyn font-bold">•</span>
-                                <span>Dataprojektor a projekční plátno pro promítání a workshopy</span>
-                            </li>
-                        </ul>
-                        <div class="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
-                            <span class="text-xs text-gray-500">Pro spolky a místní akce dle dohody</span>
-                            <a href="#kontakt" class="text-xs font-semibold text-mlyn hover:text-mlyn-dark">Rezervovat vybavení →</a>
-                        </div>
-                    </div>
-
-                    <!-- Tajemství minulosti + Znak obce Prostřední Lipka -->
-                    <div id="tajemstvi" class="md:col-span-6 bg-white p-6 rounded-xl border border-gray-200/80 shadow-xs">
-                        <div class="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-                            <!-- Věrný SVG znak obce Prostřední Lipka podle dodaného podkladu -->
-                            <div class="w-28 shrink-0 flex flex-col items-center">
-                                <svg class="w-24 h-28 drop-shadow-xs" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Znak obce Prostřední Lipka">
-                                    <!-- Štít -->
-                                    <path d="M12,10 H188 V112 C188,168 100,212 100,212 C100,212 12,168 12,112 Z" fill="#ffffff" stroke="#1e2923" stroke-width="5"/>
-                                    <!-- Modrá pata štítu -->
-                                    <path d="M25,152 H175 C160,183 100,208 100,208 C100,208 40,183 25,152 Z" fill="#0066b3" stroke="#1e2923" stroke-width="2"/>
-                                    <!-- Bílá vlnovka (potok Lipka) -->
-                                    <path d="M46,184 Q75,168 100,180 T154,184 L141,196 Q118,185 100,192 T59,196 Z" fill="#ffffff" stroke="#1e2923" stroke-width="1.5"/>
-                                    <!-- Dvě žluté pěticípé hvězdy -->
-                                    <polygon points="62,158 65,166 74,166 67,171 69,179 62,174 55,179 57,171 50,166 59,166" fill="#ffed00" stroke="#1e2923" stroke-width="1.5"/>
-                                    <polygon points="138,158 141,166 150,166 143,171 145,179 138,174 131,179 133,171 126,166 135,166" fill="#ffed00" stroke="#1e2923" stroke-width="1.5"/>
-                                    <!-- Červené srdce uprostřed -->
-                                    <path d="M100,148 C100,148 74,127 74,111 C74,97 89,93 100,106 C111,93 126,97 126,111 C126,127 100,148 100,148 Z" fill="#e30613" stroke="#1e2923" stroke-width="2"/>
-                                    <!-- Hlavní zelený stonek -->
-                                    <path d="M100,106 V48" stroke="#008d36" stroke-width="3.5" stroke-linecap="round"/>
-                                    <!-- Zelené lístky na stonku -->
-                                    <path d="M100,76 C88,71 78,73 75,78 C83,82 93,81 100,76 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                                    <path d="M100,76 C112,71 122,73 125,78 C117,82 107,81 100,76 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                                    <path d="M100,63 C89,58 80,60 78,65 C85,68 94,67 100,63 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                                    <path d="M100,63 C111,58 120,60 122,65 C115,68 106,67 100,63 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                                    <!-- Boční stonky k modrým květům -->
-                                    <path d="M100,103 C92,86 74,80 56,83" fill="none" stroke="#008d36" stroke-width="2.5"/>
-                                    <path d="M100,103 C108,86 126,80 144,83" fill="none" stroke="#008d36" stroke-width="2.5"/>
-                                    <!-- Dlouhé úzké listy -->
-                                    <path d="M98,98 C86,88 70,88 60,93 C72,95 85,95 98,98 Z" fill="#008d36" stroke="#1e2923" stroke-width="1"/>
-                                    <path d="M102,98 C114,88 130,88 140,93 C128,95 115,95 102,98 Z" fill="#008d36" stroke="#1e2923" stroke-width="1"/>
-                                    <!-- Levý modrý květ lnu -->
-                                    <g transform="translate(46, 83)">
-                                        <circle cx="0" cy="-7" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="-4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="-7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="0" cy="0" r="3" fill="#ffffff" stroke="#1e2923" stroke-width="1"/>
-                                    </g>
-                                    <!-- Pravý modrý květ lnu -->
-                                    <g transform="translate(154, 83)">
-                                        <circle cx="0" cy="-7" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="-4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="-7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                                        <circle cx="0" cy="0" r="3" fill="#ffffff" stroke="#1e2923" stroke-width="1"/>
-                                    </g>
-                                    <!-- Červená pětilistá růže nahoře -->
-                                    <g transform="translate(100, 34)">
-                                        <circle cx="0" cy="-11" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                                        <circle cx="11" cy="-3" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                                        <circle cx="7" cy="9" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                                        <circle cx="-7" cy="9" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                                        <circle cx="-11" cy="-3" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                                        <circle cx="0" cy="0" r="5.5" fill="#ffed00" stroke="#1e2923" stroke-width="1.4"/>
-                                    </g>
-                                </svg>
-                                <span class="text-[11px] text-gray-500 text-center mt-1">Znak Prostřední Lipky</span>
-                            </div>
-
-                            <!-- Text o projektu Tajemství minulosti -->
-                            <div>
-                                <div class="flex items-center space-x-2 mb-2">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-mlyn"></span>
-                                    <h2 class="text-lg font-bold text-gray-900">Tajemství minulosti (2012)</h2>
-                                </div>
-                                <p class="text-sm text-gray-700 leading-relaxed mb-3">
-                                    Naučná stezka v Prostřední Lipce přibližuje historii obce, místní památky, bývalý mlýn i okolní krajinu Králicka.
-                                </p>
-                                <p class="text-sm text-gray-700 leading-relaxed mb-4">
-                                    Pro děti a návštěvníky jsme připravili ilustrovanou mapu a pracovní list se stanovišti v obci.
-                                </p>
-                                <button onclick="openEventModal(2)" class="text-xs font-semibold text-mlyn hover:text-mlyn-dark underline underline-offset-2">
-                                    Zobrazit informace ke stezce a pracovnímu listu
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 6. PATIČKA (FOOTER) – Modro-šedé pozadí (#3f6785) s vlnovkami vlevo a 3 sloupci -->
-    <footer id="kontakt" class="relative bg-mlyn-dark text-white overflow-hidden">
-        <!-- Dekorativní jemné vlnovky v levé části patičky -->
-        <svg class="absolute left-0 top-0 h-full w-64 sm:w-80 opacity-15 pointer-events-none" viewBox="0 0 320 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M-20,30 Q30,10 80,30 T180,30 T280,30" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-            <path d="M-20,75 Q30,55 80,75 T180,75 T280,75" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-            <path d="M-20,120 Q30,100 80,120 T180,120 T280,120" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-            <path d="M-20,165 Q30,145 80,165 T180,165 T280,165" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-            <path d="M-20,210 Q30,190 80,210 T180,210 T280,210" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-            <path d="M-20,255 Q30,235 80,255 T180,255 T280,255" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-        </svg>
-
-        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs sm:text-[13px] leading-relaxed">
-                
-                <!-- Sloupec 1: Kontakt -->
-                <div class="md:col-span-4 space-y-1.5">
-                    <h3 class="text-sm font-bold text-white mb-2.5 tracking-wide">Kontakt</h3>
-                    <p class="text-white/95">Předseda Mgr. Miroslav Beran</p>
-                    <p class="text-white/90">Mlýn z.s. (dříve o.s.)</p>
-                    <p class="text-white/90">Prostřední Lipka 72, Králíky 561 69</p>
-                    <p class="text-white/90 pt-0.5">
-                        Tel: <a href="tel:+420608620743" class="hover:underline">608 620 743</a>
-                    </p>
-                    <p class="text-white/90">
-                        E-mail: <a href="mailto:mlynos.cz@gmail.com" class="hover:underline">mlynos.cz@gmail.com</a>
-                    </p>
-                    <p class="text-white/90">
-                        Web: <a href="http://www.mlynos.cz" class="hover:underline">www.mlynos.cz</a>
-                    </p>
-                </div>
-
-                <!-- Sloupec 2: Bankovní spojení & IČ -->
-                <div class="md:col-span-4 space-y-1.5">
-                    <h3 class="text-sm font-bold text-white mb-2.5 tracking-wide">Bankovní spojení &amp; IČ</h3>
-                    <p class="text-white/90">IČ: 22904140, DIČ: CZ22904140</p>
-                    <div class="flex items-center space-x-2">
-                        <p class="text-white/90">Č. účtu: <span id="bank-account">2200132322/2010</span> (Fio banka, a.s.)</p>
-                        <button onclick="copyBankAccount()" title="Zkopírovat číslo účtu" class="text-[11px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded text-white transition-colors">
-                            Kopírovat
-                        </button>
-                    </div>
-                    <p class="text-white/90 pt-0.5">
-                        Facebook: <a href="https://www.facebook.com/mlynos.cz" target="_blank" rel="noopener noreferrer" class="hover:underline">@mlynos.cz</a>
-                    </p>
-                    <p id="copy-feedback" class="text-[11px] text-emerald-200 hidden pt-1">Číslo účtu bylo zkopírováno do schránky.</p>
-                </div>
-
-                <!-- Sloupec 3: Realizované projekty + loga podporovatelů -->
-                <div class="md:col-span-4 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-sm font-bold text-white mb-2.5 tracking-wide">Realizované projekty</h3>
-                        <ul class="space-y-1.5 text-white/90 text-xs">
-                            <li class="flex items-start space-x-1.5">
-                                <span>•</span>
-                                <span>Vlastní mobilní prostor a technika pro pořádání akcí v Prostřední Lipce</span>
-                            </li>
-                            <li class="flex items-start space-x-1.5">
-                                <span>•</span>
-                                <span>Podpora spolkových akcí v obci Prostřední Lipka (a okolí)</span>
-                            </li>
-                            <li class="flex items-start space-x-1.5">
-                                <span>•</span>
-                                <span>Tajemství minulosti (2012)</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Loga podporovatelů pod seznamem -->
-                    <div class="mt-5 pt-2 flex flex-wrap items-center gap-3">
-                        <!-- Logo Mládež v akci -->
-                        <div class="flex items-center space-x-1.5 bg-white/10 px-2 py-1 rounded">
-                            <div class="w-6 h-4 bg-[#003399] flex items-center justify-center rounded-xs">
-                                <span class="text-[#ffcc00] text-[8px] tracking-tighter">★★★</span>
-                            </div>
-                            <span class="text-[10px] font-semibold leading-tight text-white">Mládež<br>v akci</span>
-                        </div>
-
-                        <!-- Logo EU pro vzdělávání a kulturu -->
-                        <div class="flex items-center space-x-1.5 bg-white/10 px-2 py-1 rounded">
-                            <div class="w-6 h-4 bg-[#003399] flex items-center justify-center rounded-xs">
-                                <span class="text-[#ffcc00] text-[8px]">★</span>
-                            </div>
-                            <span class="text-[9px] text-white/90 leading-tight max-w-[95px]">GŘ pro vzdělávání a kulturu</span>
-                        </div>
-
-                        <!-- Kulaté logo mlýn -->
-                        <div class="w-7 h-7 rounded-full bg-white text-mlyn-dark flex items-center justify-center font-bold text-[9px] shadow-xs">
-                            mlýn
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
-    <!-- MODÁLNÍ OKNO PRO DETAIL AKCE / PROJEKTU -->
-    <div id="event-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" onclick="closeEventModal(event)">
-        <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 relative" onclick="event.stopPropagation()">
-            <button onclick="hideEventModal()" class="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100" aria-label="Zavřít">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <span id="modal-badge" class="inline-block text-xs font-semibold text-mlyn bg-mlyn/10 px-2.5 py-1 rounded-md mb-2">Projekt spolku</span>
-            <h3 id="modal-title" class="text-xl font-bold text-gray-900 mb-3">Název akce</h3>
-            <p id="modal-description" class="text-sm text-gray-700 leading-relaxed mb-4"></p>
-            <div id="modal-meta" class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg border border-gray-100"></div>
-            <div class="mt-5 flex justify-end">
-                <button onclick="hideEventModal()" class="bg-mlyn hover:bg-mlyn-dark text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
-                    Zavřít detail
-                </button>
-            </div>
+  <!-- PATIČKA -->
+  <footer class="site-footer" id="kontakt">
+    <svg class="footer-waves" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="#ffffff" d="M0,96L60,112C120,128,240,160,360,154.7C480,149,600,107,720,101.3C840,96,960,128,1080,138.7C1200,149,1320,139,1380,133.3L1440,128L1440,320L0,320Z"></path>
+      <path fill="#ffffff" fill-opacity="0.5" d="M0,192L80,181.3C160,171,320,149,480,160C640,171,800,213,960,213.3C1120,213,1280,171,1360,149.3L1440,128L1440,320L0,320Z"></path>
+    </svg>
+
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>Kontakt</h3>
+        <p id="contactChairman">Předseda Mgr. Miroslav Beran</p>
+        <p>Mlýn z.s. (dříve o.s.)</p>
+        <p id="contactAddress">Prostřední Lipka 72, Králíky 561 69</p>
+        <p>Tel: <a id="contactPhone" href="tel:+420608620743">608 620 743</a></p>
+        <p>E-mail: <a id="contactEmail" href="mailto:mlynos.cz@gmail.com">mlynos.cz@gmail.com</a></p>
+        <p>Web: <a href="http://www.mlynos.cz">www.mlynos.cz</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Bankovní spojení &amp; IČ</h3>
+        <p id="bankIc">IČ: 22904140, DIČ: CZ22904140</p>
+        <p id="bankAccount">Č. účtu: 2200132322/2010 (Fio banka, a.s.)</p>
+        <p>Facebook: <a href="https://www.facebook.com" target="_blank" rel="noopener">@mlynos.cz</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Realizované projekty</h3>
+        <ul>
+          <li>Vlastní mobilní prostor a technika pro pořádání akcí v Prostřední Lipce</li>
+          <li>Podpora spolkových akcí v obci Prostřední Lipka (a okolí)</li>
+          <li>Tajemství minulosti (2012)</li>
+        </ul>
+        <div class="grant-logos">
+          <span class="grant-badge">Mládež v akci</span>
+          <span class="grant-badge">EU · Vzdělávání a kultura</span>
+          <span class="grant-badge-round">mlýn</span>
         </div>
+      </div>
     </div>
+  </footer>
 
-    <!-- MODÁLNÍ OKNO PRO ZNAK OBCE PROSTŘEDNÍ LIPKA -->
-    <div id="coat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4" onclick="closeCoatModal(event)">
-        <div class="bg-white rounded-xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 text-center relative" onclick="event.stopPropagation()">
-            <button onclick="hideCoatModal()" class="absolute top-3 right-3 p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100" aria-label="Zavřít">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-            <h3 class="text-lg font-bold text-gray-900 mb-1">Prostřední Lipka</h3>
-            <p class="text-xs text-gray-500 mb-4">Znak místní části města Králíky</p>
-            <div class="flex justify-center my-2">
-                <!-- Velké zobrazení znaku obce -->
-                <svg class="w-44 h-52" viewBox="0 0 200 225" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12,10 H188 V112 C188,168 100,212 100,212 C100,212 12,168 12,112 Z" fill="#ffffff" stroke="#1e2923" stroke-width="5"/>
-                    <path d="M25,152 H175 C160,183 100,208 100,208 C100,208 40,183 25,152 Z" fill="#0066b3" stroke="#1e2923" stroke-width="2"/>
-                    <path d="M46,184 Q75,168 100,180 T154,184 L141,196 Q118,185 100,192 T59,196 Z" fill="#ffffff" stroke="#1e2923" stroke-width="1.5"/>
-                    <polygon points="62,158 65,166 74,166 67,171 69,179 62,174 55,179 57,171 50,166 59,166" fill="#ffed00" stroke="#1e2923" stroke-width="1.5"/>
-                    <polygon points="138,158 141,166 150,166 143,171 145,179 138,174 131,179 133,171 126,166 135,166" fill="#ffed00" stroke="#1e2923" stroke-width="1.5"/>
-                    <path d="M100,148 C100,148 74,127 74,111 C74,97 89,93 100,106 C111,93 126,97 126,111 C126,127 100,148 100,148 Z" fill="#e30613" stroke="#1e2923" stroke-width="2"/>
-                    <path d="M100,106 V48" stroke="#008d36" stroke-width="3.5" stroke-linecap="round"/>
-                    <path d="M100,76 C88,71 78,73 75,78 C83,82 93,81 100,76 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                    <path d="M100,76 C112,71 122,73 125,78 C117,82 107,81 100,76 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                    <path d="M100,63 C89,58 80,60 78,65 C85,68 94,67 100,63 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                    <path d="M100,63 C111,58 120,60 122,65 C115,68 106,67 100,63 Z" fill="#008d36" stroke="#1e2923" stroke-width="1.2"/>
-                    <path d="M100,103 C92,86 74,80 56,83" fill="none" stroke="#008d36" stroke-width="2.5"/>
-                    <path d="M100,103 C108,86 126,80 144,83" fill="none" stroke="#008d36" stroke-width="2.5"/>
-                    <path d="M98,98 C86,88 70,88 60,93 C72,95 85,95 98,98 Z" fill="#008d36" stroke="#1e2923" stroke-width="1"/>
-                    <path d="M102,98 C114,88 130,88 140,93 C128,95 115,95 102,98 Z" fill="#008d36" stroke="#1e2923" stroke-width="1"/>
-                    <g transform="translate(46, 83)">
-                        <circle cx="0" cy="-7" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="-4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="-7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="0" cy="0" r="3" fill="#ffffff" stroke="#1e2923" stroke-width="1"/>
-                    </g>
-                    <g transform="translate(154, 83)">
-                        <circle cx="0" cy="-7" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="-4" cy="6" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="-7" cy="-2" r="6.5" fill="#0066b3" stroke="#1e2923" stroke-width="1.2"/>
-                        <circle cx="0" cy="0" r="3" fill="#ffffff" stroke="#1e2923" stroke-width="1"/>
-                    </g>
-                    <g transform="translate(100, 34)">
-                        <circle cx="0" cy="-11" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                        <circle cx="11" cy="-3" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                        <circle cx="7" cy="9" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                        <circle cx="-7" cy="9" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                        <circle cx="-11" cy="-3" r="8.5" fill="#e30613" stroke="#1e2923" stroke-width="1.4"/>
-                        <circle cx="0" cy="0" r="5.5" fill="#ffed00" stroke="#1e2923" stroke-width="1.4"/>
-                    </g>
-                </svg>
-            </div>
-            <p class="text-xs text-gray-600 leading-relaxed mt-2">
-                Znak Prostřední Lipky nese červené srdce, ze kterého vyrůstá zelený stonek s červenou růží a dvěma modrými květy lnu. V modré patě štítu je stříbrné vlnité břevno provázené dvěma zlatými hvězdami.
-            </p>
-        </div>
+  <!-- MODÁLNÍ OKNO PRO DETAIL AKCE -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detail akce</h3>
+        <button class="modal-close" id="modalClose" aria-label="Zavřít">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="">
+        <p id="modalDesc"></p>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // Data pro interaktivní modální okno u 4 karet akcí a projektů
-        const eventsData = [
-            {
-                badge: "Workshop & Kultura",
-                title: "Workshop VJingu večírek 21.1.2012",
-                description: "Tvůrčí workshop zaměřený na základy živé videoprojekce (VJingu), práci s vizuálními smyčkami a propojení obrazu s hudbou. Večerní část patřila společnému promítání a neformálnímu setkání v budově bývalého mlýna.",
-                meta: "Datum konání: 21. ledna 2012 • Místo: Prostřední Lipka 72 (bývalý mlýn)"
-            },
-            {
-                badge: "Výstava & Komunita",
-                title: "Dernisáž Obrázků z výstavky / Knihomol 2",
-                description: "Slavnostní zakončení výstavy výtvarných prací doplněné o komunitní setkání Knihomol 2 – výměnu knih, autorské čtení a sousedské posezení v prostorách mlýna.",
-                meta: "Pořadatel: Spolek Mlýn z.s. • Prostřední Lipka"
-            },
-            {
-                badge: "Vzdělávací projekt (2012)",
-                title: "Tajemství minulosti – Naučná stezka a pracovní list",
-                description: "Projekt realizovaný v roce 2012 za podpory programu Mládež v akci. Výsledkem je naučná stezka obcí Prostřední Lipka se čtyřmi hlavními zastaveními a tištěný pracovní list s mapou pro děti, školy i turisty.",
-                meta: "Rok realizace: 2012 • Podpořeno z programu EU Mládež v akci"
-            },
-            {
-                badge: "Komunitní prostor",
-                title: "Místo pro setkávání a kulturu v přírodě",
-                description: "Zahrada u bývalého mlýna a přilehlá příroda v Prostřední Lipce slouží jako otevřený prostor pro večerní posezení, promítání pod širým nebem, tvořivé dílny a sousedská setkávání všech generací.",
-                meta: "Sídlo spolku: Prostřední Lipka 72, 561 69 Králíky"
-            }
-        ];
+  <script>
+    // Mobilní menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
 
-        // Otevření detailu akce
-        function openEventModal(index) {
-            const data = eventsData[index];
-            if (!data) return;
-            document.getElementById('modal-badge').textContent = data.badge;
-            document.getElementById('modal-title').textContent = data.title;
-            document.getElementById('modal-description').textContent = data.description;
-            document.getElementById('modal-meta').textContent = data.meta;
-            const modal = document.getElementById('event-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+    // Znaky Prostřední Lipky
+    const crestShieldSVG = `
+      <svg viewBox="0 0 200 230" width="54" height="62" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12,10 H188 V130 C188,185 100,220 100,220 C100,220 12,185 12,130 Z" fill="#ffffff" stroke="#1d2d25" stroke-width="5"/>
+        <path d="M16,158 H184 C174,193 100,217 100,217 C100,217 26,193 16,158 Z" fill="#0066b3"/>
+        <path d="M35,193 Q100,168 165,193 L152,203 Q100,182 48,203 Z" fill="#ffffff"/>
+        <polygon points="56,166 59,174 68,174 61,179 63,187 56,182 49,187 51,179 44,174 53,174" fill="#ffed00" stroke="#1d2d25" stroke-width="1"/>
+        <polygon points="144,166 147,174 156,174 149,179 151,187 144,182 137,187 139,179 132,174 141,174" fill="#ffed00" stroke="#1d2d25" stroke-width="1"/>
+        <path d="M100,152 C100,152 72,135 72,115 C72,103 83,96 93,103 C97,106 100,111 100,111 C100,111 103,106 107,103 C117,96 128,103 128,115 C128,135 100,152 100,152 Z" fill="#e30613" stroke="#1d2d25" stroke-width="1.5"/>
+        <line x1="100" y1="111" x2="100" y2="48" stroke="#008d36" stroke-width="3.5"/>
+        <path d="M100,108 Q75,85 52,88" fill="none" stroke="#008d36" stroke-width="2.5"/>
+        <path d="M100,108 Q125,85 148,88" fill="none" stroke="#008d36" stroke-width="2.5"/>
+        <ellipse cx="86" cy="76" rx="13" ry="5" transform="rotate(-15 86 76)" fill="#008d36" stroke="#1d2d25" stroke-width="1"/>
+        <ellipse cx="114" cy="76" rx="13" ry="5" transform="rotate(15 114 76)" fill="#008d36" stroke="#1d2d25" stroke-width="1"/>
+        <ellipse cx="86" cy="62" rx="13" ry="5" transform="rotate(-15 86 62)" fill="#008d36" stroke="#1d2d25" stroke-width="1"/>
+        <ellipse cx="114" cy="62" rx="13" ry="5" transform="rotate(15 114 62)" fill="#008d36" stroke="#1d2d25" stroke-width="1"/>
+        <circle cx="46" cy="88" r="12" fill="#0066b3" stroke="#1d2d25" stroke-width="1.2"/>
+        <circle cx="46" cy="88" r="3" fill="#ffffff"/>
+        <circle cx="154" cy="88" r="12" fill="#0066b3" stroke="#1d2d25" stroke-width="1.2"/>
+        <circle cx="154" cy="88" r="3" fill="#ffffff"/>
+        <circle cx="100" cy="36" r="18" fill="#e30613" stroke="#1d2d25" stroke-width="1.5"/>
+        <circle cx="100" cy="36" r="6" fill="#ffed00" stroke="#1d2d25" stroke-width="1"/>
+      </svg>`;
+
+    const crestOvalSVG = `
+      <svg viewBox="0 0 200 230" width="54" height="62" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="115" rx="88" ry="105" fill="#ffffff" stroke="#707173" stroke-width="6"/>
+        <path d="M26,154 H174 C160,192 128,212 100,212 C72,212 40,192 26,154 Z" fill="#0066b3"/>
+        <path d="M44,188 Q100,164 156,188 L143,198 Q100,178 57,198 Z" fill="#ffffff"/>
+        <polygon points="58,162 61,170 70,170 63,175 65,183 58,178 51,183 53,175 46,170 55,170" fill="#ffed00" stroke="#1d2d25" stroke-width="1"/>
+        <polygon points="142,162 145,170 154,170 147,175 149,183 142,178 135,183 137,175 130,170 139,170" fill="#ffed00" stroke="#1d2d25" stroke-width="1"/>
+        <path d="M100,148 C100,148 74,132 74,113 C74,102 84,95 93,102 C97,105 100,110 100,110 C100,110 103,105 107,102 C116,95 126,102 126,113 C126,132 100,148 100,148 Z" fill="#e30613" stroke="#1d2d25" stroke-width="1.5"/>
+        <line x1="100" y1="110" x2="100" y2="50" stroke="#008d36" stroke-width="3.5"/>
+        <path d="M100,106 Q76,86 54,89" fill="none" stroke="#008d36" stroke-width="2.5"/>
+        <path d="M100,106 Q124,86 146,89" fill="none" stroke="#008d36" stroke-width="2.5"/>
+        <ellipse cx="86" cy="77" rx="12" ry="4.5" transform="rotate(-15 86 77)" fill="#008d36" stroke="#1d2d25" stroke-width="1"/>
+        <ellipse cx="114" cy="77" rx="12" ry="4.5" transform="rotate(15 114 77)" fill="#008d36" stroke="#1d2d25" stroke-width="1"/>
+        <circle cx="48" cy="89" r="11" fill="#0066b3" stroke="#1d2d25" stroke-width="1.2"/>
+        <circle cx="48" cy="89" r="3" fill="#ffffff"/>
+        <circle cx="152" cy="89" r="11" fill="#0066b3" stroke="#1d2d25" stroke-width="1.2"/>
+        <circle cx="152" cy="89" r="3" fill="#ffffff"/>
+        <circle cx="100" cy="39" r="17" fill="#e30613" stroke="#1d2d25" stroke-width="1.5"/>
+        <circle cx="100" cy="39" r="6" fill="#ffed00" stroke="#1d2d25" stroke-width="1"/>
+      </svg>`;
+
+    const crestContainer = document.getElementById('crestContainer');
+    const btnShield = document.getElementById('btnShield');
+    const btnOval = document.getElementById('btnOval');
+    crestContainer.innerHTML = crestShieldSVG;
+
+    btnShield.addEventListener('click', () => {
+      crestContainer.innerHTML = crestShieldSVG;
+      btnShield.classList.add('active');
+      btnOval.classList.remove('active');
+    });
+    btnOval.addEventListener('click', () => {
+      crestContainer.innerHTML = crestOvalSVG;
+      btnOval.classList.add('active');
+      btnShield.classList.remove('active');
+    });
+
+    // Modální okno pro detail akce
+    const modal = document.getElementById('eventModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImg = document.getElementById('modalImg');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalClose = document.getElementById('modalClose');
+
+    function openEventModal(ev) {
+      modalTitle.textContent = ev.title || '';
+      modalImg.src = ev.image || '';
+      modalImg.alt = ev.title || '';
+      modalDesc.textContent = ev.description || '';
+      modal.classList.add('open');
+    }
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    // Výchozí data (záloha, pokud data.json ještě neexistuje)
+    const fallbackData = {
+      events: [
+        {
+          title: "Workshop VJingu večírek 21.1.2012",
+          image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+          description: "Tvůrčí dílna živé videoprojekce (VJingu) a následný večerní program v prostorách bývalého mlýna v Prostřední Lipce."
+        },
+        {
+          title: "Dernisáž Obrázků z výstavky / Knihomol 2",
+          image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
+          description: "Slavnostní zakončení komunitní výstavy výtvarných prací spojené s literárním odpolednem Knihomol 2."
+        },
+        {
+          title: "Tajemství minulosti – Naučná stezka a pracovní list",
+          image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80",
+          description: "Vlastivědná trasa okolím Prostřední Lipky se zastaveními věnovanými historii obce a krajině pod Králickým Sněžníkem."
+        },
+        {
+          title: "Místo pro setkávání a kulturu v přírodě",
+          image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80",
+          description: "Venkovní zázemí spolku Mlýn z.s. slouží k pořádání sousedských slavností a letních promítání."
+        }
+      ]
+    };
+
+    function renderEvents(eventsList) {
+      const grid = document.getElementById('eventsGrid');
+      grid.innerHTML = '';
+      (eventsList || []).forEach(ev => {
+        const article = document.createElement('article');
+        article.className = 'event-card';
+        article.innerHTML = `
+          <div class="event-thumb">
+            <img src="${ev.image || ''}" alt="${ev.title || ''}">
+          </div>
+          <h3 class="event-title">${ev.title || ''}</h3>
+        `;
+        article.addEventListener('click', () => openEventModal(ev));
+        grid.appendChild(article);
+      });
+    }
+
+    // Načtení obsahu z data.json (editováno přes Pages CMS)
+    fetch('/data.json?v=' + Date.now())
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(data => {
+        if (data.hero_title) document.getElementById('heroTitle').textContent = data.hero_title;
+        if (data.hero_subtitle) document.getElementById('heroSubtitle').textContent = data.hero_subtitle;
+        if (data.hero_image) document.getElementById('heroImage').src = data.hero_image;
+
+        if (data.about_p1) document.getElementById('aboutP1').textContent = data.about_p1;
+        if (data.about_p2) document.getElementById('aboutP2').textContent = data.about_p2;
+        if (data.about_p3) document.getElementById('aboutP3').textContent = data.about_p3;
+        if (data.about_image) document.getElementById('aboutImage').src = data.about_image;
+        if (data.about_caption) document.getElementById('aboutCaption').textContent = data.about_caption;
+
+        if (Array.isArray(data.events) && data.events.length > 0) {
+          renderEvents(data.events);
+        } else {
+          renderEvents(fallbackData.events);
         }
 
-        function hideEventModal() {
-            const modal = document.getElementById('event-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+        if (data.rental_text) document.getElementById('rentalText').textContent = data.rental_text;
+        if (data.trail_text) document.getElementById('trailText').innerHTML = data.trail_text;
+
+        if (data.contact_chairman) document.getElementById('contactChairman').textContent = data.contact_chairman;
+        if (data.contact_address) document.getElementById('contactAddress').textContent = data.contact_address;
+        if (data.contact_phone) {
+          const phoneEl = document.getElementById('contactPhone');
+          phoneEl.textContent = data.contact_phone;
+          phoneEl.href = 'tel:+420' + data.contact_phone.replace(/\s+/g, '');
         }
-
-        function closeEventModal(e) {
-            if (e.target.id === 'event-modal') hideEventModal();
+        if (data.contact_email) {
+          const emailEl = document.getElementById('contactEmail');
+          emailEl.textContent = data.contact_email;
+          emailEl.href = 'mailto:' + data.contact_email;
         }
-
-        // Otevření detailu znaku obce
-        function openCoatOfArmsModal() {
-            const modal = document.getElementById('coat-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function hideCoatModal() {
-            const modal = document.getElementById('coat-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function closeCoatModal(e) {
-            if (e.target.id === 'coat-modal') hideCoatModal();
-        }
-
-        // Ovládání mobilního hamburger menu
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconHamburger = document.getElementById('icon-hamburger');
-        const iconClose = document.getElementById('icon-close');
-
-        mobileBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            if (isHidden) {
-                mobileMenu.classList.remove('hidden');
-                iconHamburger.classList.add('hidden');
-                iconClose.classList.remove('hidden');
-                mobileBtn.setAttribute('aria-expanded', 'true');
-            } else {
-                mobileMenu.classList.add('hidden');
-                iconHamburger.classList.remove('hidden');
-                iconClose.classList.add('hidden');
-                mobileBtn.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        // Zavření mobilního menu po kliknutí na odkaz
-        document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                iconHamburger.classList.remove('hidden');
-                iconClose.classList.add('hidden');
-                mobileBtn.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        // Zkopírování čísla bankovního účtu (kompatibilní s iframe i běžným prohlížečem)
-        function copyBankAccount() {
-            const accountText = document.getElementById('bank-account').textContent;
-            const tempInput = document.createElement('input');
-            tempInput.value = accountText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                const feedback = document.getElementById('copy-feedback');
-                feedback.classList.remove('hidden');
-                setTimeout(() => feedback.classList.add('hidden'), 3000);
-            } catch (err) {
-                console.error('Kopírování se nezdařilo', err);
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        // Zvýraznění aktivní položky v navigaci při scrollování
-        const sections = ['uvod', 'o-nas', 'projekty', 'pujcovna', 'tajemstvi', 'kontakt'];
-        window.addEventListener('scroll', () => {
-            let current = 'uvod';
-            const scrollPos = window.scrollY + 140;
-            sections.forEach(id => {
-                const el = document.getElementById(id);
-                if (el && el.offsetTop <= scrollPos) {
-                    current = id;
-                }
-            });
-            document.querySelectorAll('.nav-link').forEach(link => {
-                if (link.dataset.nav === current) {
-                    link.classList.add('text-mlyn', 'font-semibold');
-                    link.classList.remove('text-gray-600');
-                } else {
-                    link.classList.remove('text-mlyn', 'font-semibold');
-                    link.classList.add('text-gray-600');
-                }
-            });
-        });
-    </script>
+        if (data.bank_ic) document.getElementById('bankIc').textContent = data.bank_ic;
+        if (data.bank_account) document.getElementById('bankAccount').textContent = data.bank_account;
+      })
+      .catch(() => {
+        renderEvents(fallbackData.events);
+      });
+  </script>
 </body>
 </html>
