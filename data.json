@@ -2,8 +2,7 @@
   "hero_title": "Mlýn z.s.",
   "hero_subtitle": "V  Prostřední Lipce od roku 2011",
   "hero_image": "/images/vlajka2.jpg",
-  "about_p1": "Spolek mlýn vznikl pro podporu akcí a komunitních projektů v Prostřední Lipce, v Králíkách, Červené Vodě i okolí.",
-  "about_p2": "Cílem sdružení je realizace a podpora aktivit dětí, mládeže, ale i dospělých, které zvyšují jejich kompetence, čímž pomáhají sobě i místní komunitě.",
+  "about_p1": "Podporujeme akce a komunitních projekty v Prostřední Lipce, v Králíkách, Červené Vodě i okolí.",
   "about_p3": "Sídlem organizace je budova bývalého mlýna. Název také charakterizuje proces, kdy z hrubého zrna vzniká aktivitou produkt vyšší kvality, použitelný poté individuálně dle libosti.",
   "about_image": "/images/logo.jpeg",
   "events": [
@@ -16,7 +15,7 @@
       "title": "Spolupráce s Osadním výborem Prostřední Lipka a spolky",
       "date": "Setkávání ",
       "image": "/images/sapito2.jpeg",
-      "description": "Spolek většinou akce nepořádá, ale pomáhá je uskutečňovat konzultacemi, zajištěním logistiky nebo vybavením. Jednalo se například o ozvučení a osvětlení dětských akcí (Mikuláč, Loučení s létem, Dětský den,...). Nebo zajištěním zázemí v šapitó pro tancování, divadlo, koncert, přespání nebo na tábory.\n\n"
+      "description": "Spolek většinou akce nepořádá, ale pomáhá je uskutečňovat konzultacemi, zajištěním logistiky nebo vybavením. Jednalo se například o ozvučení a osvětlení dětských akcí (Mikuláš, Loučení s létem, Dětský den,...). Nebo zajištěním zázemí v šapitó pro tancování, divadlo, koncert, přespání nebo na tábory.\n\n"
     },
     {
       "title": "Tajemství minulosti – Naučná stezka a znak Prostřední Lipky",
@@ -25,9 +24,10 @@
       "description": "Projekt věnovaný historii Prostřední Lipky, starým řemeslům a krajině pod Králickým Sněžníkem. Byl vytvořen heraldicky správný znak a vlajka obce, stezka Tajemství minulosti s pracovním listem paměti nejstarších obyvatel."
     },
     {
-      "title": "Piáno v podlobí",
-      "date": "Nový ",
-      "image": "/images/piano.jpeg"
+      "title": "Piáno v podlobí a Alojs Fotič",
+      "date": "Baví nás projekty na oživení veřejného prostoru nebo místní paměti.",
+      "image": "/images/piano.jpeg",
+      "description": "Piáno v podloubí probíhalo za podpory Města Králíky a Městského muzea Králíky. Nástroj byl veřejně dostupný v podloubí."
     }
   ],
   "rental_text": "Spolek disponuje vlastním mobilním zázemím a technikou pořízenou v rámci projektů pro pořádání kulturních, sportovních a komunitních akcí v Prostřední Lipce a okolí.",
