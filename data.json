@@ -1,1 +1,44 @@
-{}
+{
+  "hero_title": "Spolek Mlýn z.s.",
+  "hero_subtitle": "Kultura, setkávání a život v Prostřední Lipce od roku 2011",
+  "hero_image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80",
+  "about_p1": "O nás – Občanské sdružení mlýn je nezisková organizace založená v roce 2011 v Prostřední Lipce.",
+  "about_p2": "Cílem sdružení je realizace a podpora aktivit dětí, mládeže, ale i dospělých, které zvyšují jejich kompetence, čímž pomáhají sobě i místní komunitě.",
+  "about_p3": "Sídlem organizace je budova bývalého mlýna. Název také charakterizuje proces, kdy z hrubého zrna vzniká aktivitou produkt vyšší kvality, použitelný poté individuálně dle libosti.",
+  "about_image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+  "about_caption": "Prostřední Lipka",
+  "events": [
+    {
+      "title": "Workshop VJingu večírek 21.1.2012",
+      "date": "21. 1. 2012",
+      "image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+      "description": "Tvůrčí dílna živé videoprojekce (VJingu) a následný večerní program v prostorách bývalého mlýna v Prostřední Lipce. Účastníci si vyzkoušeli práci s vizuálními smyčkami a projekční technikou."
+    },
+    {
+      "title": "Dernisáž Obrázků z výstavky / Knihomol 2",
+      "date": "Výstava & setkání",
+      "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
+      "description": "Slavnostní zakončení komunitní výstavy výtvarných prací spojené s literárním odpolednem Knihomol 2 a autorským čtením."
+    },
+    {
+      "title": "Tajemství minulosti – Naučná stezka a pracovní list",
+      "date": "Projekt 2012",
+      "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80",
+      "description": "Vlastivědná trasa okolím Prostřední Lipky se zastaveními věnovanými historii obce, starým řemeslům a krajině pod Králickým Sněžníkem. Součástí je pracovní list pro děti i dospělé."
+    },
+    {
+      "title": "Místo pro setkávání a kulturu v přírodě",
+      "date": "Komunitní prostor",
+      "image": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=80",
+      "description": "Venkovní zázemí spolku Mlýn z.s. slouží k pořádání sousedských slavností, letních promítání, hudebních večerů a setkávání pod širým nebem."
+    }
+  ],
+  "rental_text": "Spolek disponuje vlastním mobilním zázemím a technikou pořízenou v rámci projektů pro pořádání kulturních, sportovních a komunitních akcí v Prostřední Lipce a okolí.",
+  "trail_text": "Naučná stezka Tajemství minulosti (realizovaná v roce 2012) provází návštěvníky historií Prostřední Lipky. Součástí trasy jsou informační tabule a interaktivní pracovní list pro školy i rodiny s dětmi.",
+  "contact_chairman": "Předseda Mgr. Miroslav Beran",
+  "contact_address": "Prostřední Lipka 72, Králíky 561 69",
+  "contact_phone": "608 620 743",
+  "contact_email": "mlynos.cz@gmail.com",
+  "bank_ic": "IČ: 22904140, DIČ: CZ22904140",
+  "bank_account": "Č. účtu: 2200132322/2010 (Fio banka, a.s.)"
+}
