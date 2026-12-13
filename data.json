@@ -6,21 +6,21 @@
   "about_p2": "Cílem sdružení je realizace a podpora aktivit dětí, mládeže, ale i dospělých, které zvyšují jejich kompetence, čímž pomáhají sobě i místní komunitě.",
   "about_p3": "Sídlem organizace je budova bývalého mlýna. Název také charakterizuje proces, kdy z hrubého zrna vzniká aktivitou produkt vyšší kvality, použitelný poté individuálně dle libosti.",
   "about_image": "/images/karneval banner.gif",
-  "about_caption": "Prostřední Lipka",
+  "about_caption": "Spolek je partnerem Klubu Na Střelnici v Králíkách při pořádání Králického karnevalu 2027.",
   "events": [
     {
-      "title": "Workshop VJingu večírek 21.1.2012",
+      "title": "Králický Karneval 2027",
       "date": "21. 1. 2012",
       "image": "/images/koncert.jpeg",
       "description": "Tvůrčí dílna živé videoprojekce (VJingu) a následný večerní program v prostorách bývalého mlýna v Prostřední Lipce. Účastníci si vyzkoušeli práci s vizuálními smyčkami a projekční technikou."
     },
     {
-      "title": "Dernisáž Obrázků z výstavky / Knihomol 2",
+      "title": "Spolupráce s Osadním výborem Prostřední Lipka a spolky.",
       "date": "Výstava & setkání",
       "description": "Slavnostní zakončení komunitní výstavy výtvarných prací spojené s literárním odpolednem Knihomol 2 a autorským čtením."
     },
     {
-      "title": "Tajemství minulosti – Naučná stezka a pracovní list",
+      "title": "Tajemství minulosti – Naučná stezka a znak Prostřední Lipky",
       "date": "Projekt 2012",
       "image": "/images/taj.jpeg",
       "description": "Vlastivědná trasa okolím Prostřední Lipky se zastaveními věnovanými historii obce, starým řemeslům a krajině pod Králickým Sněžníkem. Součástí je pracovní list pro děti i dospělé."
@@ -37,7 +37,7 @@
   "contact_chairman": "Předseda Mgr. Miroslav Beran",
   "contact_address": "Prostřední Lipka 72, Králíky 561 69",
   "contact_phone": "608 620 743",
-  "contact_email": "mlynos.cz@gmail.com",
+  "contact_email": "miroslav.beran@gmail.com",
   "bank_ic": "IČ: 22904140, DIČ: CZ22904140",
   "bank_account": "Č. účtu: 2200132322/2010 (Fio banka, a.s.)"
 }
