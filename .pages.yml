@@ -1,0 +1,75 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: obsah
+    label: Obsah webu Mlýn z.s.
+    path: data.json
+    type: file
+    fields:
+      - name: hero_title
+        label: Hlavní nadpis (banner)
+        type: string
+      - name: hero_subtitle
+        label: Podnadpis (banner)
+        type: string
+      - name: hero_image
+        label: Úvodní fotografie (banner)
+        type: image
+      - name: about_p1
+        label: O nás – 1. odstavec (tučný)
+        type: text
+      - name: about_p2
+        label: O nás – 2. odstavec
+        type: text
+      - name: about_p3
+        label: O nás – 3. odstavec
+        type: text
+      - name: about_image
+        label: O nás – fotografie vpravo
+        type: image
+      - name: about_caption
+        label: O nás – popisek pod fotografií
+        type: string
+      - name: events
+        label: Projekty & Akce (karty)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Název akce
+            type: string
+          - name: date
+            label: Datum / Podtitulek
+            type: string
+          - name: image
+            label: Obrázek karty
+            type: image
+          - name: description
+            label: Detailní popis (po kliknutí na kartu)
+            type: text
+      - name: rental_text
+        label: Půjčovna – popis vybavení
+        type: text
+      - name: trail_text
+        label: Tajemství minulosti – popis stezky
+        type: text
+      - name: contact_chairman
+        label: Kontakt – předseda
+        type: string
+      - name: contact_address
+        label: Kontakt – adresa
+        type: string
+      - name: contact_phone
+        label: Kontakt – telefon
+        type: string
+      - name: contact_email
+        label: Kontakt – e-mail
+        type: string
+      - name: bank_ic
+        label: IČ a DIČ
+        type: string
+      - name: bank_account
+        label: Číslo účtu
+        type: string
