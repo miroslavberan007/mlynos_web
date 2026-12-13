@@ -5,16 +5,15 @@
   "about_p1": "Spolek mlýn vznikl pro podporu akcí a komunitních projektů v Prostřední Lipce, v Králíkách, Červené Vodě i okolí.",
   "about_p2": "Cílem sdružení je realizace a podpora aktivit dětí, mládeže, ale i dospělých, které zvyšují jejich kompetence, čímž pomáhají sobě i místní komunitě.",
   "about_p3": "Sídlem organizace je budova bývalého mlýna. Název také charakterizuje proces, kdy z hrubého zrna vzniká aktivitou produkt vyšší kvality, použitelný poté individuálně dle libosti.",
-  "about_image": "/images/karneval banner.gif",
-  "about_caption": "Spolek je partnerem Klubu Na Střelnici v Králíkách při pořádání Králického karnevalu 2027.",
+  "about_image": "/images/logo.jpeg",
   "events": [
     {
       "title": "Králický Karneval 2027",
-      "date": "21. 1. 2012",
-      "image": "/images/koncert.jpeg"
+      "date": "Spolek je partnerem Klubu Na Střelnici v Králíkách při pořádání Králického karnevalu 2027",
+      "image": "/images/karneval banner-1.gif"
     },
     {
-      "title": "Spolupráce s Osadním výborem Prostřední Lipka a spolky.",
+      "title": "Spolupráce s Osadním výborem Prostřední Lipka a spolky",
       "date": "Setkávání ",
       "image": "/images/sapito2.jpeg",
       "description": "Spolek většinou akce nepořádá, ale pomáhá je uskutečňovat konzultacemi, zajištěním logistiky nebo vybavením. Jednalo se například o ozvučení a osvětlení dětských akcí (Mikuláč, Loučení s létem, Dětský den,...). Nebo zajištěním zázemí v šapitó pro tancování, divadlo, koncert, přespání nebo na tábory.\n\n"
