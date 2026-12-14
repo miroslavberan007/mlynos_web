@@ -55,6 +55,21 @@ content:
       - name: trail_text
         label: Tajemství minulosti – popis stezky
         type: text
+      - name: trail_worksheet
+        label: Tajemství minulosti – Pracovní list ke stažení (PDF/soubor)
+        type: file
+      - name: trail_brochure
+        label: Tajemství minulosti – Brožurka ke stažení (PDF/soubor)
+        type: file
+      - name: crest_download
+        label: Znak obce – Znaky ke stažení (ZIP/PDF/obrázek)
+        type: file
+      - name: flag_download
+        label: Znak obce – Vlajka ke stažení
+        type: file
+      - name: wallpaper_download
+        label: Znak obce – Tapeta na plochu ke stažení
+        type: file
       - name: contact_chairman
         label: Kontakt – předseda
         type: string
