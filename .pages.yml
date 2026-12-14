@@ -50,25 +50,25 @@ content:
             label: Detailní popis (po kliknutí na kartu)
             type: text
       - name: rental_text
-        label: Půjčovna – popis vybavení
-        type: text
-      - name: trail_text
-        label: Tajemství minulosti – popis stezky
+        label: Tajemství minulosti – text v levém boxu
         type: text
       - name: trail_worksheet
-        label: Tajemství minulosti – Pracovní list ke stažení (PDF/soubor)
+        label: Tajemství minulosti – Pracovní list ke stažení
         type: file
       - name: trail_brochure
-        label: Tajemství minulosti – Brožurka ke stažení (PDF/soubor)
+        label: Tajemství minulosti – Brožurka ke stažení
         type: file
+      - name: trail_text
+        label: Znak Prostřední Lipky – text v pravém boxu
+        type: text
       - name: crest_download
-        label: Znak obce – Znaky ke stažení (ZIP/PDF/obrázek)
+        label: Znak Prostřední Lipky – Znaky ke stažení
         type: file
       - name: flag_download
-        label: Znak obce – Vlajka ke stažení
+        label: Znak Prostřední Lipky – Vlajka ke stažení
         type: file
       - name: wallpaper_download
-        label: Znak obce – Tapeta na plochu ke stažení
+        label: Znak Prostřední Lipky – Tapeta ke stažení
         type: file
       - name: contact_chairman
         label: Kontakt – předseda
