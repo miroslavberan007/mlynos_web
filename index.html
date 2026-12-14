@@ -168,8 +168,25 @@
       margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
     }
     .info-box p { font-size: 13.5px; color: #333333; margin-bottom: 12px; }
+
+    /* TLAČÍTKA KE STAŽENÍ */
+    .download-group {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 5px;
+      background-color: #ffffff; color: var(--primary-blue);
+      border: 1px solid var(--primary-blue);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-download:hover {
+      background-color: var(--primary-blue); color: #ffffff;
+    }
+    .btn-download.hidden { display: none; }
+
     .crest-toggle-row {
-      display: flex; align-items: center; gap: 16px; margin-top: 14px;
+      display: flex; align-items: flex-start; gap: 16px; margin-top: 14px;
       padding-top: 14px; border-top: 1px solid #dde2e7;
     }
     .crest-preview {
@@ -179,7 +196,7 @@
     }
     .crest-controls { display: flex; flex-direction: column; gap: 6px; }
     .crest-controls span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-    .crest-btns { display: flex; gap: 8px; }
+    .crest-btns { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn-small {
       font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 4px;
       border: 1px solid #c5ced8; background: #ffffff; color: #333; cursor: pointer;
@@ -332,8 +349,11 @@
     <section class="info-strips">
       <div class="info-box" id="pujcovna">
         <h2>Tajemství minulosti</h2>
-        <p id="rentalText">V rámci projektu vznik Pracvoní list a drožurka s příběhy a osudy obyvatel.</p>
-        <p>Možnost stažení.</p>
+        <p id="rentalText">V rámci projektu vznikl Pracovní list a brožurka s příběhy a osudy obyvatel.</p>
+        <div class="download-group">
+          <a id="btnWorksheet" class="btn-download hidden" href="#" download target="_blank" rel="noopener">⬇ Pracovní list</a>
+          <a id="btnBrochure" class="btn-download hidden" href="#" download target="_blank" rel="noopener">⬇ Brožurka</a>
+        </div>
       </div>
 
       <div class="info-box" id="tajemstvi">
@@ -347,6 +367,11 @@
             <div class="crest-btns">
               <button type="button" class="btn-small active" id="btnShield">Štítový znak</button>
               <button type="button" class="btn-small" id="btnOval">Oválný znak</button>
+            </div>
+            <div class="download-group" style="margin-top: 8px;">
+              <a id="btnCrestDownload" class="btn-download hidden" href="#" download target="_blank" rel="noopener">⬇ Znaky</a>
+              <a id="btnFlagDownload" class="btn-download hidden" href="#" download target="_blank" rel="noopener">⬇ Vlajka</a>
+              <a id="btnWallpaperDownload" class="btn-download hidden" href="#" download target="_blank" rel="noopener">⬇ Tapeta</a>
             </div>
           </div>
         </div>
@@ -537,18 +562,29 @@
       });
     }
 
+    function setDownloadButton(id, fileUrl) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      if (fileUrl && fileUrl.trim() !== '') {
+        btn.href = fileUrl.startsWith('/') ? fileUrl.slice(1) : fileUrl;
+        btn.classList.remove('hidden');
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
     // Načtení obsahu z data.json (editováno přes Pages CMS)
-    fetch('/data.json?v=' + Date.now())
+    fetch('data.json?v=' + Date.now())
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => {
         if (data.hero_title) document.getElementById('heroTitle').textContent = data.hero_title;
         if (data.hero_subtitle) document.getElementById('heroSubtitle').textContent = data.hero_subtitle;
-        if (data.hero_image) document.getElementById('heroImage').src = data.hero_image;
+        if (data.hero_image) document.getElementById('heroImage').src = data.hero_image.startsWith('/') ? data.hero_image.slice(1) : data.hero_image;
 
         if (data.about_p1) document.getElementById('aboutP1').textContent = data.about_p1;
         if (data.about_p2) document.getElementById('aboutP2').textContent = data.about_p2;
         if (data.about_p3) document.getElementById('aboutP3').textContent = data.about_p3;
-        if (data.about_image) document.getElementById('aboutImage').src = data.about_image;
+        if (data.about_image) document.getElementById('aboutImage').src = data.about_image.startsWith('/') ? data.about_image.slice(1) : data.about_image;
         if (data.about_caption) document.getElementById('aboutCaption').textContent = data.about_caption;
 
         if (Array.isArray(data.events) && data.events.length > 0) {
@@ -559,6 +595,13 @@
 
         if (data.rental_text) document.getElementById('rentalText').textContent = data.rental_text;
         if (data.trail_text) document.getElementById('trailText').innerHTML = data.trail_text;
+
+        // Napojení souborů ke stažení
+        setDownloadButton('btnWorksheet', data.trail_worksheet);
+        setDownloadButton('btnBrochure', data.trail_brochure);
+        setDownloadButton('btnCrestDownload', data.crest_download);
+        setDownloadButton('btnFlagDownload', data.flag_download);
+        setDownloadButton('btnWallpaperDownload', data.wallpaper_download);
 
         if (data.contact_chairman) document.getElementById('contactChairman').textContent = data.contact_chairman;
         if (data.contact_address) document.getElementById('contactAddress').textContent = data.contact_address;
